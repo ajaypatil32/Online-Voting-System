@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Online Voting System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        // Check if user is already registered
+        window.onload = function () {
+            let userData = JSON.parse(localStorage.getItem("userData"));
+
+            if (userData) {
+                alert("You have already registered! Redirecting to login...");
+                window.location.href = "login.html";
+            }
+        };
+
+        function registerUser(event) {
+            event.preventDefault(); // Prevent form submission
+
+            // Get form values
+            let fullName = document.getElementById("fullname").value;
+            let email = document.getElementById("email").value;
+            let aadhaar = document.getElementById("aadhaar").value;
+            let voterID = document.getElementById("voter-id").value;
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirm-password").value;
+            let dob = document.getElementById("dob").value;
+            let age = document.getElementById("age").value;
+            let address = document.getElementById("address").value;
+
+            // Validate Passwords
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            // Store user data in Local Storage
+            let user = {
+                fullName,
+                email,
+                aadhaar,
+                voterID,
+                password,
+                dob,
+                age,
+                address
+            };
+            localStorage.setItem("userData", JSON.stringify(user));
+            localStorage.setItem("userRegistered", "true");
+
+            alert("Registration Successful! Redirecting to login...");
+            window.location.href = "login.html";
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">📝 Register Now</div>
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="register.html" class="active">Register</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="guidelines.html">Guidelines</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <center>
+            <h1>📝 Register for Voting</h1>
+            <p>Fill in your details to create your voter account.</p>
+        </center>
+    </section>
+
+    <!-- Registration Form -->
+    <div class="container">
+        <center>
+            <h2>Register Now</h2>
+        </center>
+        <form onsubmit="registerUser(event)">
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" required>
+
+            <label for="aadhaar">Aadhaar Number</label>
+            <input type="text" id="aadhaar" required maxlength="12">
+
+            <label for="voter-id">Voter ID Number</label>
+            <input type="text" id="voter-id" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" required>
+
+            <label for="confirm-password">Confirm Password</label>
+            <input type="password" id="confirm-password" required>
+
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" required>
+
+            <label for="age">Age</label>
+            <input type="number" id="age" required min="18">
+
+            <label for="address">Address</label>
+            <textarea id="address" rows="3" required></textarea>
+
+            <label for="candidate-photo">Upload Candidate Photo</label>
+            <input type="file" id="candidate-photo" name="candidate-photo" accept="image/*" required>
+
+            <label for="aadhaar-photo">Upload Aadhaar Card Photo</label>
+            <input type="file" id="aadhaar-photo" name="aadhaar-photo" accept="image/*" required>
+
+            <label for="voter-id-photo">Upload Voter ID Photo</label>
+            <input type="file" id="voter-id-photo" name="voter-id-photo" accept="image/*" required>
+
+            <label for="ration-card-photo">Upload Ration Card Photo</label>
+            <input type="file" id="ration-card-photo" name="ration-card-photo" accept="image/*" required>
+
+            <button type="submit">Register</button>
+        </form>
+        <center>
+            <p>Already registered? <a href="login.html">Login here</a>.</p>
+        </center>
+    </div>
+
+    <!-- Footer with Social Media Icons -->
+    <footer>
+        <p>&copy; 2025 Online Voting System | All Rights Reserved.</p>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/ecisveep/" target="_blank">
+                <img src="insta.webp" alt="Instagram">
+            </a>
+            <a href="https://www.facebook.com/ECI/" target="_blank">
+                <img src="fac.png" alt="Facebook">
+            </a>
+            <a href="https://voters.eci.gov.in/" target="_blank">
+                <img src="th.jpeg" alt="Official Portal">
+            </a>
+        </div>
+    </footer>
+
+</body>
+</html>

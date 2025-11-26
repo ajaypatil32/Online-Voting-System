@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidates - Online Voting System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header with Navigation -->
+    <header>
+        <div class="logo">🗳 Online Voting</div>
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="our-platform.html">Our Platform</a></li>
+                <li><a href="candidates.html" class="active">Candidates</a></li>
+                <li><a href="vote.html">Vote Now</a></li>
+                <li><a href="results.html">Results</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero candidates-hero">
+        <div class="hero-content">
+            <h1>Meet Your Candidates</h1>
+            <p>Review candidate profiles and make an informed voting decision.</p>
+        </div>
+    </section>
+
+    <!-- Candidate Listing Section -->
+    <section class="candidates">
+        <div class="container">
+            <h2>Candidate Profiles</h2>
+            <div class="candidate-grid">
+
+                <!-- Candidate 1 -->
+                <div class="candidate-card">
+                    <img src="p1.jpeg" alt="Candidate 1">
+                    <h3>GOURESH</h3>
+                    <p><strong>Party:</strong>Avanger</p>
+                     <p><strong>Branch</strong> DataScience</p>
+                    <div class="buttons">
+                        <a href="profile.html?name=John Doe&party=Democratic Alliance&experience=10+ Years&bio=John Doe has served as a public representative for over 10 years, focusing on community development and economic growth.&image=candidate1.jpg" class="btn">
+                            View Profile
+                        </a>
+                        
+                        <a href="register.html" class="btn vote-btn">Vote Now</a>
+                    </div>
+                </div>
+
+                <!-- Candidate 2 -->
+                <div class="candidate-card">
+                    <img src="p2.jpeg" alt="Candidate 2">
+                    <h3>Krishna</h3>
+                    <p><strong>Party:</strong> People's Party</p>
+                    <p><strong>Branch</strong> DataScience</p>
+                    <div class="buttons">
+                        <a href="profile1.html?name=Jane Smith&party=People's Party&experience=8+ Years&bio=Jane Smith has served as a public representative for over 8 years, focusing on community development and economic growth.&image=candidate1.jpg" class="btn">
+                        View Profile
+                    </a>
+                        
+                        
+                        <a href="register.html" class="btn vote-btn">Vote Now</a>
+                    </div>
+                </div>
+
+                <!-- Candidate 3 -->
+                <div class="candidate-card">
+                    <img src="p3.png" alt="Candidate 3">
+                    <h3>dattatri</h3>
+                    <p><strong>Party:</strong> Reformers League</p>
+                   <p><strong>Branch</strong> DataScience</p>
+                    <div class="buttons">
+                        <a href="profile2.html?name=David Lee&party=Reformers League&experience=12+ Years&bio=David Lee has served as a public representative for over 12 years, focusing on community development and economic growth.&image=p3.png" class="btn">
+                            View Profile
+                        </a>
+                        
+                        
+                        <a href="register.html" class="btn vote-btn">Vote Now</a>
+                    </div>
+                </div>
+
+                <!-- Candidate 4 -->
+                <div class="candidate-card">
+                    <img src="p4.png" alt="Candidate 4">
+                    <h3>Amogh</h3>
+                    <p><strong>Party:</strong> Green Future Party</p>
+                    <p><strong>Branch</strong> DataScience</p>
+                    <div class="buttons">
+                        <a href="profile3.html?name=Sarah Johnson&party=Green Future Party&experience=6+ Years&bio=Sarah Johnson has served as a public representative for over 6 years, focusing on community development and economic growth.&image=candidate1.jpg" class="btn">
+                            View Profile
+                        </a>
+                        
+                        <a href="register.html" class="btn vote-btn">Vote Now</a>
+                    </div>
+                </div>
+
+                <!-- Candidate 5 -->
+                <div class="candidate-card">
+                    <img src="data:image/jpeg;base64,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" alt="Candidate 5">
+                    <h3>Sangamesh</h3>
+                    <p><strong>Party:</strong> United Voice</p>
+                    <p><strong>Branch</strong> DataScience</p>
+                    <div class="buttons">
+                        <a href="profile4.html?name=Michael Brown&party=United Voice&experience=14+ Years&bio=John Doe has served as a public representative for over 14 years, focusing on community development and economic growth.&image=candidate1.jpg" class="btn">
+                            View Profile
+                        </a>
+                        
+                        <a href="register.html" class="btn vote-btn">Vote Now</a>
+                    </div>
+                </div>
+
+                <!-- Candidate 6 -->
+                <div class="candidate-card">
+                    <img src="p6.jpeg" alt="Candidate 6">
+                    <h3>Shivanand</h3>
+                    <p><strong>Party:</strong> Progressive Movement</p>
+                   <p><strong>Branch</strong> DataScience</p>
+                    <div class="buttons">
+                        <a href="profile5.html?name=Emily Davis&party=Progressive Movement&experience=7+ Years&bio=John Doe has served as a public representative for over 7 years, focusing on community development and economic growth.&image=candidate1.jpg" class="btn">
+                            View Profile
+                        </a>
+                        
+                        <a href="register.html" class="btn vote-btn">Vote Now</a>
+                    </div>
+                </div>
+
+                <!-- More Candidates -->
+                <div class="candidate-card">
+                    <img src="p7.jpeg" alt="Candidate 7">
+                    <h3>Shivakumar</h3>
+                    <p><strong>Party:</strong> People's Voice</p>
+                    <p><strong>Branch</strong> DataScience</p>
+                    <div class="buttons">
+                        <a href="profile6.html?name=Robert Wilson&party=People's Voice&experience=9+ Years&bio=John Doe has served as a public representative for over 9 years, focusing on community development and economic growth.&image=candidate1.jpg" class="btn">
+                            View Profile
+                        </a>
+                        
+                        <a href="register.html" class="btn vote-btn">Vote Now</a>
+                    </div>
+                </div>
+
+                <div class="candidate-card">
+                    <img src="p8.jpeg" alt="Candidate 8">
+                    <h3>Prajawal</h3>
+                    <p><strong>Party:</strong> Forward Party</p>
+                   <p><strong>Branch</strong> DataScience</p>
+                    <div class="buttons">
+                        <a href="profile7.html?name=Jessica Martinez&party=Forward Party&experience=11+ Years&bio=John Doe has served as a public representative for over 11 years, focusing on community development and economic growth.&image=candidate1.jpg" class="btn">
+                            View Profile
+                        </a>
+                        
+                        <a href="register.html" class="btn vote-btn">Vote Now</a>
+                    </div>
+                </div>
+
+                <div class="candidate-card">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.OL1mBGRIGfBG71pxWil9wwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Candidate 9">
+                    <h3>Praveen</h3>
+                    <p><strong>Party:</strong> True Justice</p>
+                   <p><strong>Branch</strong> DataScience</p>
+                    <div class="buttons">
+                        <a href="profile8.html?name=Daniel Thompson&party=True Justice&experience=8+ Years&bio=John Doe has served as a public representative for over 8 years, focusing on community development and economic growth.&image=candidate1.jpg" class="btn">
+                            View Profile
+                        </a>
+                        
+                        <a href="register.html" class="btn vote-btn">Vote Now</a>
+                    </div>
+                </div>
+
+                <div class="candidate-card">
+                    <img src="p10.jpeg" alt="Candidate 10">
+                    <h3>Amanda White</h3>
+                    <p><strong>Party:</strong> National Union</p>
+                    <p><strong>Branch</strong> DataScience</p>
+                    <div class="buttons">
+                        <a href="profile9.html?name=Amanda White&party=National Union&experience=10+ Years&bio=John Doe has served as a public representative for over 10 years, focusing on community development and economic growth.&image=candidate1.jpg" class="btn">
+                            View Profile
+                        </a>
+                        
+                        <a href="register.html" class="btn vote-btn">Vote Now</a>
+                    </div>
+                </div>
+
+                <div class="candidate-card">
+                    <img src="p11.jpeg" alt="Candidate 11">
+                    <h3>Matthew Hall</h3>
+                    <p><strong>Party:</strong> Liberty Front</p>
+                    <p><strong>Branch</strong> DataScience</p>
+                    <div class="buttons">
+                        <a href="profile10.html?name=Matthew Hall&party=Liberty Front&experience=6+ Years&bio=John Doe has served as a public representative for over 6 years, focusing on community development and economic growth.&image=candidate1.jpg" class="btn">
+                            View Profile
+                        </a>
+                        
+                        <a href="register.html" class="btn vote-btn">Vote Now</a>
+                    </div>
+                </div>
+
+                <div class="candidate-card">
+                    <img src="p12.gif" alt="Candidate 12">
+                    <h3>Olivia Adams</h3>
+                    <p><strong>Party:</strong> Future Progress</p>
+                    <p><strong>Branch</strong> DataScience</p>
+                    <div class="buttons">
+                        <a href="profile11.html?name=Olivia Adams&party=Future Progress&experience=5+ Years&bio=John Doe has served as a public representative for over 5 years, focusing on community development and economic growth.&image=candidate1.jpg" class="btn">
+                            View Profile
+                        </a>
+                        
+                        <a href="register.html" class="btn vote-btn">Vote Now</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2025 Online Voting System | All Rights Reserved.</p>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/ecisveep/" target="_blank">
+                <img src="insta.webp" alt="Instagram">
+            </a>
+            <a href="https://www.facebook.com/ECI/" target="_blank">
+                <img src="fac.png" alt="Facebook">
+            </a>
+            <a href="https://voters.eci.gov.in/" target="_blank">
+                <img src="th.jpeg" alt="Official Portal">
+            </a>
+        </div>
+    </footer>
+   
+    
+</body>
+</html>

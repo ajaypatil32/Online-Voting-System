@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Voter ID</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🗳 Apply For Voter ID</div>
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="our-platform.html">Our Platform</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="guidelines.html">Guidelines</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section>
+        <br><br><br><br><br>
+        <center>
+            <h3>Fill out the form below to apply for a new Voter ID.</h3>
+            <br>
+        </center>
+        <form onsubmit="redirectToSuccess(event)">
+            <label>Full Name:</label>
+            <input type="text" placeholder="Enter your full name" required>
+
+            <label>Father's Name:</label>
+            <input type="text" placeholder="Enter your father's name" required>
+
+            <label>Mother's Name:</label>
+            <input type="text" placeholder="Enter your mother's name" required>
+
+            <label>Email:</label>
+            <input type="email" placeholder="Enter your email" required>
+
+            <label>Phone Number:</label>
+            <input type="tel" placeholder="Enter your phone number" required>
+
+            <label>Aadhaar Number:</label>
+            <input type="text" placeholder="Enter your Aadhaar number" required>
+
+            <label>Date of Birth:</label>
+            <input type="date" required>
+
+            <label>Gender:</label>
+            <select required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Address:</label>
+            <textarea></textarea>
+
+            <label>State:</label>
+            <input type="text" placeholder="Enter your state" required>
+
+            <label>City/District:</label>
+            <input type="text" placeholder="Enter your city or district" required>
+
+            <label>Pincode:</label>
+            <input type="text" placeholder="Enter your pincode" required>
+
+            <label>Upload Passport Size Photo:</label>
+            <input type="file" accept="image/*" required>
+
+            <label>Upload Aadhaar Card (PDF or Image):</label>
+            <input type="file" accept=".pdf, image/*" required>
+
+            <label>Upload Ration Card (PDF or Image):</label>
+            <input type="file" accept=".pdf, image/*">
+
+            <label>Upload Driving License (PDF or Image):</label>
+            <input type="file" accept=".pdf, image/*">
+            
+            <center>
+                <button type="submit">Submit Application</button>
+            </center>
+        </form>
+    </section>
+    <br><br>
+    <footer>
+        <p>&copy; 2025 Online Voting System | All Rights Reserved.</p>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/ecisveep/" target="_blank">
+                <img src="insta.webp" alt="Instagram">
+            </a>
+            <a href="https://www.facebook.com/ECI/" target="_blank">
+                <img src="fac.png" alt="Facebook">
+            </a>
+            <a href="https://voters.eci.gov.in/" target="_blank">
+                <img src="th.jpeg" alt="Official Portal">
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        function redirectToSuccess(event) {
+            event.preventDefault(); // Prevent form from actually submitting
+            window.location.href = "submit-application.html"; // Redirect to success page
+        }
+    </script>
+</body>
+</html>
+

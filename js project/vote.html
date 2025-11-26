@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote Now - Online Voting System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header with Navigation -->
+    <header>
+        <div class="logo">🗳 Online Voting</div>
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="candidates.html">Candidates</a></li>
+                <li><a href="vote.html" class="active">Vote Now</a></li>
+                <li><a href="results.html">Results</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero vote-hero">
+        <div class="hero-content">
+            <h1>Secure Your Vote</h1>
+            <p>Verify your Aadhaar & cast your vote securely.</p>
+        </div>
+    </section>
+
+    <!-- Aadhaar Verification Section -->
+    <section class="voting-section">
+        <div class="container">
+            <h2>Step 1: Aadhaar Verification</h2>
+            <p>Enter your Aadhaar number to receive an OTP.</p>
+            <input type="text" id="aadhaar" placeholder="Enter Aadhaar Number" maxlength="12">
+            <button onclick="sendOTP()">Get OTP</button>
+
+            <!-- OTP Verification -->
+            <div id="otp-section" style="display: none;">
+                <h2>Step 2: Enter OTP</h2>
+                <p>We've sent an OTP to your registered mobile number.</p>
+                <input type="text" id="otp" placeholder="Enter OTP" maxlength="6">
+                <button onclick="verifyOTP()">Verify OTP</button>
+                <p id="otp-timer">OTP expires in <span id="countdown">30</span> seconds.</p>
+                <button id="resend-otp" onclick="sendOTP()" disabled>Resend OTP</button>
+            </div>
+
+            <!-- Voting Section -->
+            <div id="voting-section" style="display: none;">
+                <h2>Step 3: Cast Your Vote</h2>
+                <p>Select your candidate and confirm your vote.</p>
+                <select id="candidate-select">
+                    <option value="John Doe">John Doe - Democratic Alliance</option>
+                    <option value="Jane Smith">Jane Smith - People's Party</option>
+                    <option value="David Lee">David Lee - Reformers League</option>
+                    <option value="Sarah Johnson">Sarah Johnson - Green Future Party</option>
+                    <option value="Michael Brown">Michael Brown - United Voice</option>
+                    <option value="Emily Davis">Emily Davis - Progressive Movement</option>
+                    <option value="Robert Wilson">Robert Wilson - People's Voice</option>
+                    <option value="Jessica Martinez">Jessica Martinez - Forward Party</option>
+                    <option value="Daniel Thompson">Daniel Thompson - True Justice</option>
+                    <option value="Amanda White">Amanda White - National Union</option>
+                    <option value="Matthew Hall">Matthew Hall - Liberty Front</option>
+                    <option value="Olivia Adams">Olivia Adams - Future Progress</option>
+                </select>
+                <button onclick="castVote()">Submit Vote</button>
+            </div>
+        </div>
+    </section>
+    <br><br><br>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Online Voting System | All Rights Reserved.</p>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/ecisveep/" target="_blank">
+                <img src="insta.webp" alt="Instagram">
+            </a>
+            <a href="https://www.facebook.com/ECI/" target="_blank">
+                <img src="fac.png" alt="Facebook">
+            </a>
+            <a href="https://voters.eci.gov.in/" target="_blank">
+                <img src="th.jpeg" alt="Official Portal">
+            </a>
+        </div>
+    </footer>
+
+</body>
+</html>

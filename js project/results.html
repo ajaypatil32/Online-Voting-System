@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Election Results - Online Voting</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Chart.js for Graphs -->
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">🗳 Election Results</div>
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="candidates.html">Candidates</a></li>
+                <li><a href="vote.html">Vote Now</a></li>
+                <li><a href="results.html" class="active">Results</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <center>
+        <h1>📊 Live Election Results</h1>
+        <p>Track the real-time vote count and winning percentages.</p>
+    </center>
+    </section>
+
+    <!-- Results Dashboard -->
+    <div class="container">
+        <h2>🗳 Live Vote Count</h2>
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th>Candidate</th>
+                    <th>Party</th>
+                    <th>Votes</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+            <tbody id="resultsBody">
+                <!-- Data will be added dynamically -->
+            </tbody>
+        </table>
+        <br><br>
+        <h2>🗳 Vote Count Bar Chart</h2>
+
+        <!-- Bar Chart Section -->
+        <div class="chart-container">
+            <canvas id="voteBarChart"></canvas>
+        </div>
+    </div>
+    <br>
+    <br>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Online Voting System | All Rights Reserved.</p>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/ecisveep/" target="_blank">
+                <img src="insta.webp" alt="Instagram">
+            </a>
+            <a href="https://www.facebook.com/ECI/" target="_blank">
+                <img src="fac.png" alt="Facebook">
+            </a>
+            <a href="https://voters.eci.gov.in/" target="_blank">
+                <img src="th.jpeg" alt="Official Portal">
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Sample Vote Data (Simulating Live Updates)
+        let voteData = [
+            { name: "Gouresh", party: "Avanger", votes: 1200 },
+            { name: "Amogh", party: "Green Future Party", votes: 950 },
+            { name: "Krishna", party: "People's Party", votes: 780 },
+            { name: "Sangamesh", party: "United Voice", votes: 600 }
+            
+        ];
+
+        function updateResults() {
+            const resultsBody = document.getElementById("resultsBody");
+            resultsBody.innerHTML = "";
+
+            let totalVotes = voteData.reduce((sum, candidate) => sum + candidate.votes, 0);
+
+            voteData.forEach(candidate => {
+                let percentage = ((candidate.votes / totalVotes) * 100).toFixed(2);
+                const row = `<tr>
+                                <td>${candidate.name}</td>
+                                <td>${candidate.party}</td>
+                                <td>${candidate.votes}</td>
+                                <td>${percentage}%</td>
+                            </tr>`;
+                resultsBody.innerHTML += row;
+            });
+
+            updateBarChart();
+        }
+
+        function updateBarChart() {
+            const ctxBar = document.getElementById('voteBarChart').getContext('2d');
+
+            let candidateNames = voteData.map(c => c.name);
+            let votes = voteData.map(c => c.votes);
+            let colors = ['#ff3c00', '#3498db', '#2ecc71', '#f39c12'];
+
+            // Bar Chart
+            new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: candidateNames,
+                    datasets: [{
+                        label: 'Votes',
+                        data: votes,
+                        backgroundColor: colors,
+                        borderColor: '#fff',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        }
+
+        // Simulate live updates
+        setInterval(() => {
+            let randomIndex = Math.floor(Math.random() * voteData.length);
+            voteData[randomIndex].votes += Math.floor(Math.random() * 10) + 1;
+            updateResults();
+        }, 5000); // Updates every 5 seconds
+
+        updateResults();
+    </script>
+
+</body>
+</html>

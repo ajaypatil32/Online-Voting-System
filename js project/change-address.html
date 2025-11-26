@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Address</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🗳 Change Voter Id Address</div>
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="our-platform.html">Our Platform</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="guidelines.html">Guidelines</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section>
+        <br><br><br><br><br>
+        <center>
+        <h3>Fill in your details to update your voter ID address.</h3>
+    </center>
+    <form onsubmit="redirectToSuccess(event)">
+            <label>Voter ID Number:</label>
+            <input type="text" placeholder="Enter your voter ID number" required>
+
+            <label>Full Name:</label>
+            <input type="text" placeholder="Enter your full name" required>
+
+            <label>Old Address:</label>
+            <textarea></textarea>
+
+            <label>New Address:</label>
+            <textarea></textarea>
+
+            <label>Upload Address Proof (Electricity Bill, Ration Card, etc.):</label>
+            <input type="file" accept=".pdf, image/*" required>
+            <center>
+            <button type="submit">Update Address</button>
+            </center>
+        </form>
+    </section>
+    <br><br>
+    <footer>
+        <p>&copy; 2025 Online Voting System | All Rights Reserved.</p>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/ecisveep/" target="_blank">
+                <img src="insta.webp" alt="Instagram">
+            </a>
+            <a href="https://www.facebook.com/ECI/" target="_blank">
+                <img src="fac.png" alt="Facebook">
+            </a>
+            <a href="https://voters.eci.gov.in/" target="_blank">
+                <img src="th.jpeg" alt="Official Portal">
+            </a>
+        </div>
+    </footer>
+    <script>
+        function redirectToSuccess(event) {
+            event.preventDefault(); // Prevent form from actually submitting
+            window.location.href = "update-address-success.html"; // Redirect to success page
+        }
+    </script>
+</body>
+</html>

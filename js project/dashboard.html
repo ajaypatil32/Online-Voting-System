@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Online Voting System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        window.onload = function () {
+            let storedUser = JSON.parse(localStorage.getItem("userData"));
+
+            if (!storedUser) {
+                alert("Please log in first!");
+                window.location.href = "login.html";
+                return;
+            }
+
+            document.getElementById("user-name").innerText = storedUser.fullName;
+            document.getElementById("user-email").innerText = storedUser.email;
+            document.getElementById("user-aadhaar").innerText = storedUser.aadhaar;
+            document.getElementById("user-voter-id").innerText = storedUser.voterID;
+            document.getElementById("user-dob").innerText = storedUser.dob;
+            document.getElementById("user-age").innerText = storedUser.age;
+            document.getElementById("user-address").innerText = storedUser.address;
+        };
+
+        function logout() {
+            alert("Logged out successfully!");
+            localStorage.removeItem("userData");
+            localStorage.removeItem("userRegistered");
+            window.location.href = "login.html";
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">🏠 Dashboard</div>
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="vote.html">Vote Now</a></li>
+                <li><a href="results.html">Results</a></li>
+                <li><a href="election-rules.html">Election Rules</a></li>
+                <li><a href="voting-steps.html">Voting Steps</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+    <center>
+        <h1>🎉 Welcome, <span id="user-name">User</span>!</h1>
+        <p>Review your voter details and proceed to vote.</p>
+    </center>
+    </section>
+
+    <!-- User Details -->
+    <div class="container">
+        <center>
+        <h2>Your Voter Details</h2>
+        <p><strong>Email:</strong> <span id="user-email"></span></p>
+        <p><strong>Aadhaar Number:</strong> <span id="user-aadhaar"></span></p>
+        <p><strong>Voter ID Number:</strong> <span id="user-voter-id"></span></p>
+        <p><strong>Date of Birth:</strong> <span id="user-dob"></span></p>
+        <p><strong>Age:</strong> <span id="user-age"></span></p>
+        <p><strong>Address:</strong> <span id="user-address"></span></p>
+        <br>
+
+
+        <button onclick="window.location.href='vote.html'">🗳️ Vote Now</button>
+        <button onclick="logout()">🚪 Logout</button>
+    </center>
+    </div>
+<br>
+<br>
+    <!-- Footer with Social Media Icons -->
+    <footer>
+        <p>&copy; 2025 Online Voting System | All Rights Reserved.</p>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/ecisveep/" target="_blank">
+                <img src="insta.webp" alt="Instagram">
+            </a>
+            <a href="https://www.facebook.com/ECI/" target="_blank">
+                <img src="fac.png" alt="Facebook">
+            </a>
+            <a href="https://voters.eci.gov.in/" target="_blank">
+                <img src="th.jpeg" alt="Official Portal">
+            </a>
+        </div>
+    </footer>
+
+</body>
+</html>

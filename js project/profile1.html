@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Profile - Online Voting System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">🗳 Online Voting</div>
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="candidates.html">Candidates</a></li>
+                <li><a href="vote.html">Vote Now</a></li>
+                <li><a href="results.html">Results</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <br>
+    <br>
+
+    <!-- Candidate Profile Section -->
+     <center>
+    <section class="profile-container">
+        <div class="profile-card">
+            <br><br><br>  <br><br>
+            <img src="p2.jpeg" alt="Candidate 1">
+            <h2 id="candidate-name">Jane Smith</h2>
+            <p><strong>Party:</strong> <span id="candidate-party">People's Party</span></p>
+            <p><strong>Experience:</strong> <span id="candidate-experience">8+ Years</span></p>
+            <p><strong>Biography:</strong> <span id="candidate-bio">Jane Smith has served as a public representative for over 10 years, focusing on community development and economic growth.</span></p>
+            <div class="profile-buttons">
+                <br>
+<br>
+                <a href="vote.html" class="btn vote-btn">Vote for this Candidate</a>
+            </div>
+        </div>
+    </section>
+</center>
+<br>
+<br><br><br><br>
+<br><br><br><br>
+<br><br><br>
+<br>
+<br>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Online Voting System | All Rights Reserved.</p>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/ecisveep/" target="_blank">
+                <img src="insta.webp" alt="Instagram">
+            </a>
+            <a href="https://www.facebook.com/ECI/" target="_blank">
+                <img src="fac.png" alt="Facebook">
+            </a>
+            <a href="https://voters.eci.gov.in/" target="_blank">
+                <img src="th.jpeg" alt="Official Portal">
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Retrieve candidate details from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        document.getElementById("candidate-name").innerText = urlParams.get("name") || "Candidate Name";
+        document.getElementById("candidate-party").innerText = urlParams.get("party") || "Party Name";
+        document.getElementById("candidate-experience").innerText = urlParams.get("experience") || "Experience Details";
+        document.getElementById("candidate-bio").innerText = urlParams.get("bio") || "Candidate Biography";
+        document.getElementById("candidate-image").src = urlParams.get("image") || "default.jpg";
+    </script>
+
+</body>
+</html>
